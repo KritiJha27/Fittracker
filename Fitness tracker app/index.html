@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitTrack Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="authScreen" class="auth-shell">
+      <section class="auth-panel">
+        <div class="brand">
+          <div class="brand-mark">FT</div>
+          <div>
+            <h1>FitTrack Studio</h1>
+            <p>Secure personal health tracking</p>
+          </div>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button id="loginTab" class="active" type="button">Login</button>
+          <button id="registerTab" type="button">Register</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <label>
+            Email
+            <input id="emailInput" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input id="passwordInput" type="password" autocomplete="current-password" minlength="6" required />
+          </label>
+          <label id="nameField" class="hidden">
+            Full name
+            <input id="nameInput" type="text" autocomplete="name" />
+          </label>
+          <button id="authSubmit" class="primary-btn" type="submit">Login</button>
+          <p id="authMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <div id="app" class="app hidden">
+      <aside class="sidebar">
+        <div class="brand compact">
+          <div class="brand-mark">FT</div>
+          <div>
+            <h2>FitTrack</h2>
+            <p id="syncState">Offline storage ready</p>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+          <button class="nav-btn" data-view="log">Log</button>
+          <button class="nav-btn" data-view="analytics">Analytics</button>
+          <button class="nav-btn" data-view="goals">Goals</button>
+          <button class="nav-btn" data-view="tools">Tools</button>
+        </nav>
+        <div class="sidebar-actions">
+          <button id="syncBtn" type="button">Sync Firebase</button>
+          <button id="themeBtn" type="button">Dark mode</button>
+          <button id="logoutBtn" type="button">Logout</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p id="todayLabel" class="eyebrow"></p>
+            <h1 id="welcomeTitle">Dashboard</h1>
+          </div>
+          <div class="top-actions">
+            <button id="notifyBtn" type="button">Enable reminders</button>
+            <button id="csvBtn" type="button">Export CSV</button>
+            <button id="pdfBtn" type="button">Export PDF</button>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="view active">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Steps</span>
+              <strong id="stepsMetric">0</strong>
+              <div class="progress"><span id="stepsProgress"></span></div>
+            </article>
+            <article class="metric-card">
+              <span>Calories</span>
+              <strong id="caloriesMetric">0</strong>
+              <div class="progress"><span id="caloriesProgress"></span></div>
+            </article>
+            <article class="metric-card">
+              <span>Water</span>
+              <strong id="waterMetric">0 L</strong>
+              <div class="progress"><span id="waterProgress"></span></div>
+            </article>
+            <article class="metric-card">
+              <span>Sleep</span>
+              <strong id="sleepMetric">0 h</strong>
+              <div class="progress"><span id="sleepProgress"></span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>Weekly Summary</h2>
+                <span id="weeklySummary"></span>
+              </div>
+              <canvas id="weeklyChart" width="900" height="320" aria-label="Weekly activity chart"></canvas>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>AI Recommendations</h2>
+              </div>
+              <ul id="aiList" class="recommendation-list"></ul>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Achievements</h2>
+              </div>
+              <div id="badges" class="badges"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Reminders</h2>
+              </div>
+              <div id="reminders" class="reminders"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="logView" class="view">
+          <div class="form-grid">
+            <form id="dailyForm" class="panel data-form">
+              <h2>Daily Tracking</h2>
+              <label>Date <input id="entryDate" type="date" required /></label>
+              <label>Steps <input id="stepsInput" type="number" min="0" step="100" required /></label>
+              <label>Calories burned <input id="caloriesInput" type="number" min="0" step="10" required /></label>
+              <label>Water (liters) <input id="waterInput" type="number" min="0" step="0.1" required /></label>
+              <label>Sleep (hours) <input id="sleepInput" type="number" min="0" max="24" step="0.25" required /></label>
+              <button class="primary-btn" type="submit">Save Daily Log</button>
+            </form>
+
+            <form id="workoutForm" class="panel data-form">
+              <h2>Workout Logging</h2>
+              <label>Date <input id="workoutDate" type="date" required /></label>
+              <label>Workout <input id="workoutType" type="text" placeholder="Strength, run, yoga" required /></label>
+              <label>Duration (minutes) <input id="durationInput" type="number" min="1" required /></label>
+              <label>Intensity
+                <select id="intensityInput">
+                  <option>Light</option>
+                  <option selected>Moderate</option>
+                  <option>Hard</option>
+                </select>
+              </label>
+              <label>Notes <textarea id="notesInput" rows="3"></textarea></label>
+              <button class="primary-btn" type="submit">Add Workout</button>
+            </form>
+          </div>
+          <section class="panel history-panel">
+            <div class="panel-header">
+              <h2>Workout History</h2>
+              <span id="historyCount"></span>
+            </div>
+            <div id="workoutHistory" class="history-list"></div>
+          </section>
+        </section>
+
+        <section id="analyticsView" class="view">
+          <div class="dashboard-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>Steps and Calories</h2>
+              </div>
+              <canvas id="analyticsChart" width="900" height="320" aria-label="Analytics chart"></canvas>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Weekly Insights</h2>
+              </div>
+              <div id="insights" class="insights"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="goalsView" class="view">
+          <form id="goalsForm" class="panel data-form goals-form">
+            <h2>Goal Setting</h2>
+            <label>Daily steps <input id="goalSteps" type="number" min="1000" step="500" required /></label>
+            <label>Daily calories <input id="goalCalories" type="number" min="100" step="50" required /></label>
+            <label>Water liters <input id="goalWater" type="number" min="0.5" step="0.1" required /></label>
+            <label>Sleep hours <input id="goalSleep" type="number" min="1" max="24" step="0.25" required /></label>
+            <button class="primary-btn" type="submit">Update Goals</button>
+          </form>
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Progress</h2>
+            </div>
+            <div id="goalProgressList" class="goal-list"></div>
+          </section>
+        </section>
+
+        <section id="toolsView" class="view">
+          <div class="form-grid">
+            <form id="bodyForm" class="panel data-form">
+              <h2>BMI / BMR Calculator</h2>
+              <label>Height (cm) <input id="heightInput" type="number" min="80" max="260" required /></label>
+              <label>Weight (kg) <input id="weightInput" type="number" min="20" max="350" required /></label>
+              <label>Age <input id="ageInput" type="number" min="10" max="100" required /></label>
+              <label>Sex
+                <select id="sexInput">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </label>
+              <button class="primary-btn" type="submit">Calculate</button>
+            </form>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Body Metrics</h2>
+              </div>
+              <div id="bodyResults" class="body-results"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Storage & Sync</h2>
+              </div>
+              <div class="sync-card">
+                <strong>Offline database</strong>
+                <p>Data is persisted locally in the browser. The app is structured so a native wrapper can replace this adapter with SQLite and Firebase sync.</p>
+                <span id="lastSync"></span>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
